@@ -86,17 +86,18 @@ jobs:
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
             "$SSH_USER@$SSH_HOST" "echo Conexion SSH exitosa"
-
+            
       - name: Copiar archivos al servidor
         run: |
           ssh -i ~/.ssh/id_deploy \
             "$SSH_USER@$SSH_HOST" \
             "mkdir -p '$APP_DIR'"
 
-          rsync -az --delete \
+          rsync -r --delete --omit-dir-times \
             --exclude '.git' \
             --exclude '.github' \
             --exclude 'target' \
+            --exclude '.idea' \
             -e "ssh -i ~/.ssh/id_deploy" \
             ./ "$SSH_USER@$SSH_HOST:$APP_DIR/"
 
