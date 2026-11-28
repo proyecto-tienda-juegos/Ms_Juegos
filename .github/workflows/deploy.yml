@@ -63,7 +63,20 @@ jobs:
           API_GATEWAY_URL: ${{ secrets.API_GATEWAY_URL }}
           PUBLIC_HOST: ${{ secrets.PUBLIC_HOST }}
         run: |
+          set -e
+
+          test -n "$DB_PASSWORD" || {
+            echo "ERROR: Falta DB_PASSWORD"
+            exit 1
+          }
+
+          test -n "$JWT_SECRET" || {
+            echo "ERROR: Falta JWT_SECRET"
+            exit 1
+          }
+
           umask 077
+
           {
             printf 'DB_PASSWORD=%s\n' "$DB_PASSWORD"
             printf 'JWT_SECRET=%s\n' "$JWT_SECRET"
@@ -86,7 +99,7 @@ jobs:
             -o BatchMode=yes \
             -o StrictHostKeyChecking=yes \
             "$SSH_USER@$SSH_HOST" "echo Conexion SSH exitosa"
-            
+
       - name: Copiar archivos al servidor
         run: |
           ssh -i ~/.ssh/id_deploy \
