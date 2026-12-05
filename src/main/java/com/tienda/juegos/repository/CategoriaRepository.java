@@ -1,0 +1,7 @@
+package com.tienda.juegos.repository;
+
+import com.tienda.juegos.model.Categoria;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface CategoriaRepository extends JpaRepository<Categoria, Long> {
+}
